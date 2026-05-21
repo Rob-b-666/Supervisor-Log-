@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GMCP FINAL FULL iPad</title>
+<style>
+body { font-family: Arial; background:#f5f5f5; margin:0; padding:10px; }
+h1 { background:#6f2c91; color:white; padding:12px; text-align:center; }
+.section { background:white; padding:10px; margin-top:10px; overflow-x:auto; }
+table { width:100%; border-collapse:collapse; }
+th, td { border:1px solid #ccc; padding:6px; vertical-align:top; }
+th { background:#6f2c91; color:white; }
+label { display:block; font-size:13px; }
+canvas { border:1px solid #000; width:100%; height:80px; }
+button { width:100%; padding:10px; margin-top:5px; }
+.clear { background:#888; }
+@media print { button { display:none; } }
+</style>
+</head>
+<body>
+
+<h1>GMCP Supervisor Log Sheet</h1>
+
+<div class="section">
+<label>Supervisor <input data-save></label>
+<label>Date <input type="date" id="date" data-save></label>
+<label>Project <input data-save></label>
+</div>
+
+<div class="section">
+<table>
+<tr>
+<th>No</th>
+<th>Person on Probation</th>
+<th>DOB</th>
+<th>Time Out</th>
+<th>Machinery Used</th>
+<th>Hand Tools Used</th>
+<th>PPE Issued</th>
+<th>Other tools/PPE & Instructions</th>
+<th>Signature</th>
+</tr>
+
+<tr>
+<td>1</td>
+<td><input data-save></td>
+<td><input type='date' data-save></td>
+<td><input data-save></td>
+<td><label><input type="checkbox">Petrol Mower</label><label><input type="checkbox">Petrol Strimmer</label><label><input type="checkbox">Electric Mower</label><label><input type="checkbox">Electric Strimmer</label><label><input type="checkbox">Whacker Plate</label><label><input type="checkbox">Mulcher</label></td>
+<td><label><input type="checkbox">Digging</label><label><input type="checkbox">Lopping</label><label><input type="checkbox">Handsaws</label><label><input type="checkbox">Painting</label><label><input type="checkbox">Barrows</label><label><input type="checkbox">Drill</label></td>
+<td><label><input type="checkbox">Boots</label><label><input type="checkbox">Gloves</label><label><input type="checkbox">Goggles</label><label><input type="checkbox">Waterproofs</label><label><input type="checkbox">HiViz</label><label><input type="checkbox">Ear</label><label><input type="checkbox">Helmet</label><label><input type="checkbox">Other</label></td>
+<td><textarea rows='2' data-save></textarea></td>
+<td>
+<canvas class='sig'></canvas>
+<button onclick="clearSig(this)" class="clear">Clear</button>
+</td>
+</tr>
+
+<tr>
+<td>2</td>
+<td><input data-save></td>
+<td><input type='date' data-save></td>
+<td><input data-save></td>
+<td><label><input type="checkbox">Petrol Mower</label><label><input type="checkbox">Petrol Strimmer</label><label><input type="checkbox">Electric Mower</label><label><input type="checkbox">Electric Strimmer</label><label><input type="checkbox">Whacker Plate</label><label><input type="checkbox">Mulcher</label></td>
+<td><label><input type="checkbox">Digging</label><label><input type="checkbox">Lopping</label><label><input type="checkbox">Handsaws</label><label><input type="checkbox">Painting</label><label><input type="checkbox">Barrows</label><label><input type="checkbox">Drill</label></td>
+<td><label><input type="checkbox">Boots</label><label><input type="checkbox">Gloves</label><label><input type="checkbox">Goggles</label><label><input type="checkbox">Waterproofs</label><label><input type="checkbox">HiViz</label><label><input type="checkbox">Ear</label><label><input type="checkbox">Helmet</label><label><input type="checkbox">Other</label></td>
+<td><textarea rows='2' data-save></textarea></td>
+<td>
+<canvas class='sig'></canvas>
+<button onclick="clearSig(this)" class="clear">Clear</button>
+</td>
+</tr>
+
+<tr>
+<td>3</td>
+<td><input data-save></td>
+<td><input type='date' data-save></td>
+<td><input data-save></td>
+<td><label><input type="checkbox">Petrol Mower</label><label><input type="checkbox">Petrol Strimmer</label><label><input type="checkbox">Electric Mower</label><label><input type="checkbox">Electric Strimmer</label><label><input type="checkbox">Whacker Plate</label><label><input type="checkbox">Mulcher</label></td>
+<td><label><input type="checkbox">Digging</label><label><input type="checkbox">Lopping</label><label><input type="checkbox">Handsaws</label><label><input type="checkbox">Painting</label><label><input type="checkbox">Barrows</label><label><input type="checkbox">Drill</label></td>
+<td><label><input type="checkbox">Boots</label><label><input type="checkbox">Gloves</label><label><input type="checkbox">Goggles</label><label><input type="checkbox">Waterproofs</label><label><input type="checkbox">HiViz</label><label><input type="checkbox">Ear</label><label><input type="checkbox">Helmet</label><label><input type="checkbox">Other</label></td>
+<td><textarea rows='2' data-save></textarea></td>
+<td>
+<canvas class='sig'></canvas>
+<button onclick="clearSig(this)" class="clear">Clear</button>
+</td>
+</tr>
+
+<tr>
+<td>4</td>
+<td><input data-save></td>
+<td><input type='date' data-save></td>
+<td><input data-save></td>
+<td><label><input type="checkbox">Petrol Mower</label><label><input type="checkbox">Petrol Strimmer</label><label><input type="checkbox">Electric Mower</label><label><input type="checkbox">Electric Strimmer</label><label><input type="checkbox">Whacker Plate</label><label><input type="checkbox">Mulcher</label></td>
+<td><label><input type="checkbox">Digging</label><label><input type="checkbox">Lopping</label><label><input type="checkbox">Handsaws</label><label><input type="checkbox">Painting</label><label><input type="checkbox">Barrows</label><label><input type="checkbox">Drill</label></td>
+<td><label><input type="checkbox">Boots</label><label><input type="checkbox">Gloves</label><label><input type="checkbox">Goggles</label><label><input type="checkbox">Waterproofs</label><label><input type="checkbox">HiViz</label><label><input type="checkbox">Ear</label><label><input type="checkbox">Helmet</label><label><input type="checkbox">Other</label></td>
+<td><textarea rows='2' data-save></textarea></td>
+<td>
+<canvas class='sig'></canvas>
+<button onclick="clearSig(this)" class="clear">Clear</button>
+</td>
+</tr>
+
+<tr>
+<td>5</td>
+<td><input data-save></td>
+<td><input type='date' data-save></td>
+<td><input data-save></td>
+<td><label><input type="checkbox">Petrol Mower</label><label><input type="checkbox">Petrol Strimmer</label><label><input type="checkbox">Electric Mower</label><label><input type="checkbox">Electric Strimmer</label><label><input type="checkbox">Whacker Plate</label><label><input type="checkbox">Mulcher</label></td>
+<td><label><input type="checkbox">Digging</label><label><input type="checkbox">Lopping</label><label><input type="checkbox">Handsaws</label><label><input type="checkbox">Painting</label><label><input type="checkbox">Barrows</label><label><input type="checkbox">Drill</label></td>
+<td><label><input type="checkbox">Boots</label><label><input type="checkbox">Gloves</label><label><input type="checkbox">Goggles</label><label><input type="checkbox">Waterproofs</label><label><input type="checkbox">HiViz</label><label><input type="checkbox">Ear</label><label><input type="checkbox">Helmet</label><label><input type="checkbox">Other</label></td>
+<td><textarea rows='2' data-save></textarea></td>
+<td>
+<canvas class='sig'></canvas>
+<button onclick="clearSig(this)" class="clear">Clear</button>
+</td>
+</tr>
+
+<tr>
+<td>6</td>
+<td><input data-save></td>
+<td><input type='date' data-save></td>
+<td><input data-save></td>
+<td><label><input type="checkbox">Petrol Mower</label><label><input type="checkbox">Petrol Strimmer</label><label><input type="checkbox">Electric Mower</label><label><input type="checkbox">Electric Strimmer</label><label><input type="checkbox">Whacker Plate</label><label><input type="checkbox">Mulcher</label></td>
+<td><label><input type="checkbox">Digging</label><label><input type="checkbox">Lopping</label><label><input type="checkbox">Handsaws</label><label><input type="checkbox">Painting</label><label><input type="checkbox">Barrows</label><label><input type="checkbox">Drill</label></td>
+<td><label><input type="checkbox">Boots</label><label><input type="checkbox">Gloves</label><label><input type="checkbox">Goggles</label><label><input type="checkbox">Waterproofs</label><label><input type="checkbox">HiViz</label><label><input type="checkbox">Ear</label><label><input type="checkbox">Helmet</label><label><input type="checkbox">Other</label></td>
+<td><textarea rows='2' data-save></textarea></td>
+<td>
+<canvas class='sig'></canvas>
+<button onclick="clearSig(this)" class="clear">Clear</button>
+</td>
+</tr>
+
+<tr>
+<td>7</td>
+<td><input data-save></td>
+<td><input type='date' data-save></td>
+<td><input data-save></td>
+<td><label><input type="checkbox">Petrol Mower</label><label><input type="checkbox">Petrol Strimmer</label><label><input type="checkbox">Electric Mower</label><label><input type="checkbox">Electric Strimmer</label><label><input type="checkbox">Whacker Plate</label><label><input type="checkbox">Mulcher</label></td>
+<td><label><input type="checkbox">Digging</label><label><input type="checkbox">Lopping</label><label><input type="checkbox">Handsaws</label><label><input type="checkbox">Painting</label><label><input type="checkbox">Barrows</label><label><input type="checkbox">Drill</label></td>
+<td><label><input type="checkbox">Boots</label><label><input type="checkbox">Gloves</label><label><input type="checkbox">Goggles</label><label><input type="checkbox">Waterproofs</label><label><input type="checkbox">HiViz</label><label><input type="checkbox">Ear</label><label><input type="checkbox">Helmet</label><label><input type="checkbox">Other</label></td>
+<td><textarea rows='2' data-save></textarea></td>
+<td>
+<canvas class='sig'></canvas>
+<button onclick="clearSig(this)" class="clear">Clear</button>
+</td>
+</tr>
+
+<tr>
+<td>8</td>
+<td><input data-save></td>
+<td><input type='date' data-save></td>
+<td><input data-save></td>
+<td><label><input type="checkbox">Petrol Mower</label><label><input type="checkbox">Petrol Strimmer</label><label><input type="checkbox">Electric Mower</label><label><input type="checkbox">Electric Strimmer</label><label><input type="checkbox">Whacker Plate</label><label><input type="checkbox">Mulcher</label></td>
+<td><label><input type="checkbox">Digging</label><label><input type="checkbox">Lopping</label><label><input type="checkbox">Handsaws</label><label><input type="checkbox">Painting</label><label><input type="checkbox">Barrows</label><label><input type="checkbox">Drill</label></td>
+<td><label><input type="checkbox">Boots</label><label><input type="checkbox">Gloves</label><label><input type="checkbox">Goggles</label><label><input type="checkbox">Waterproofs</label><label><input type="checkbox">HiViz</label><label><input type="checkbox">Ear</label><label><input type="checkbox">Helmet</label><label><input type="checkbox">Other</label></td>
+<td><textarea rows='2' data-save></textarea></td>
+<td>
+<canvas class='sig'></canvas>
+<button onclick="clearSig(this)" class="clear">Clear</button>
+</td>
+</tr>
+
+</table>
+</div>
+
+<div class="section">
+<h3>Supervisor Declaration</h3>
+<p>I confirm that a Dynamic Risk Assessment including a Site Walkaround has been completed. I have read and will follow the Project Generic Risk Assessment and associated SSOW. I have delivered the relevant training and instruction. All equipment has been checked and is safe to use.</p>
+<canvas id="sup"></canvas>
+<button onclick="clearSup()" class="clear">Clear</button>
+</div>
+
+<div class="section">
+<button onclick="saveData()">Save</button>
+<button onclick="loadData()">Reload</button>
+<button onclick="window.print()">Export PDF</button>
+<button onclick="clearAll()" class="clear">Clear Log</button>
+</div>
+
+<script>
+// signature engine
+document.querySelectorAll('.sig, #sup').forEach(c=>{
+ let ctx=c.getContext('2d');
+ let drawing=false, lastX=0, lastY=0;
+ function resize(){let r=c.getBoundingClientRect();c.width=r.width;c.height=r.height;}
+ resize();
+ window.addEventListener('resize', resize);
+ c.addEventListener('touchstart',e=>{
+   let r=c.getBoundingClientRect();let t=e.touches[0];
+   lastX=t.clientX-r.left;lastY=t.clientY-r.top;drawing=true;});
+ c.addEventListener('touchmove',e=>{
+   if(!drawing) return; let r=c.getBoundingClientRect();let t=e.touches[0];
+   let x=t.clientX-r.left,y=t.clientY-r.top;
+   ctx.beginPath();ctx.moveTo(lastX,lastY);ctx.lineTo(x,y);ctx.stroke();
+   lastX=x;lastY=y;});
+ c.addEventListener('touchend',()=>drawing=false);
+});
+
+function clearSig(btn){
+ let canvas = btn.parentElement.querySelector('canvas');
+ canvas.getContext('2d').clearRect(0,0,canvas.width,canvas.height);
+}
+function clearSup(){
+ let c=document.getElementById('sup');
+ c.getContext('2d').clearRect(0,0,c.width,c.height);
+}
+
+const KEY='gmcp_log';
+function saveData(){
+ let vals=[...document.querySelectorAll('[data-save]')].map(e=>e.value);
+ localStorage.setItem(KEY,JSON.stringify(vals));
+ alert('Saved');
+}
+function loadData(){
+ let data=JSON.parse(localStorage.getItem(KEY)||'[]');
+ document.querySelectorAll('[data-save]').forEach((e,i)=>e.value=data[i]||'');
+}
+function clearAll(){
+ if(confirm('Clear log?')){localStorage.removeItem(KEY);location.reload();}
+}
+
+window.onload=()=>{
+ loadData();
+ let d=document.getElementById('date');
+ if(!d.value) d.value=new Date().toISOString().split('T')[0];
+};
+</script>
+
+</body>
+</html>
